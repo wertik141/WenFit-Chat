@@ -1,0 +1,33 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Луч — передача файлов</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600&family=Onest:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#17142b;--card:#241f42;--ink:#f2efff;--mute:#a9a2cc;--send:#ffb03a;--get:#5ad1e6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Onest,system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:20px}h1,h2{font-family:Unbounded,system-ui;margin:.6em 0}
+[hidden]{display:none!important}nav{display:flex;gap:8px;flex-wrap:wrap}
+button,input,label.file{font:inherit;border:0;border-radius:12px;padding:12px 16px;background:var(--card);color:var(--ink);cursor:pointer}
+input{cursor:text;width:100%}button:focus-visible,input:focus-visible{outline:3px solid var(--get)}
+.big{flex:1;min-height:120px;font:600 22px Unbounded,system-ui;color:var(--bg);border-radius:28px}
+.send{background:var(--send)}.get{background:var(--get)}
+.orb{width:170px;height:170px;margin:24px auto;border-radius:50%;display:grid;place-items:center;border:2px solid var(--get);position:relative;text-align:center}
+.orb:after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--send);animation:w 2.4s infinite}
+@keyframes w{to{transform:scale(1.5);opacity:0}}@media(prefers-reduced-motion:reduce){.orb:after{animation:none}}
+.row{display:block;width:100%;text-align:left;margin:8px 0;background:var(--card);padding:12px 16px;border-radius:12px;overflow-wrap:anywhere}
+small,.mute{color:var(--mute)}#code{font:600 40px Unbounded,system-ui;letter-spacing:6px}#qr{width:190px;border-radius:12px}
+#ring{--p:0;width:200px;height:200px;margin:20px auto;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--send) calc(var(--p)*1%),var(--card) 0)}
+#ring b{width:170px;height:170px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font:600 34px Unbounded,system-ui}
+a{color:var(--get)}
+</style>
+<main>
+<nav><button data-go="home">Луч</button><button data-go="history">История</button><button data-go="settings">Настройки</button></nav>
+<p id="status" role="status" class="mute">Подключение к серверу…</p>
+<section id="home"><div class="orb"><span id="me"></span></div><nav><button class="big send" data-go="send">Отправить</button><button class="big get" data-go="receive">Получить</button></nav></section>
+<section id="send" hidden><h2>Что отправить</h2><label class="file row">Выбрать файлы<input id="pick" type="file" multiple></label><div id="chosen"></div>
+<h2>Кому</h2><div id="devices"></div><form id="join"><input id="joincode" inputmode="numeric" maxlength="6" placeholder="Или введите 6-значный код"><button>Подключиться</button></form></section>
+<section id="receive" hidden><h2>Ждём отправителя</h2><p>Код подключения</p><div id="code"></div><p>Или наведите камеру телефона на QR-код:</p><img id="qr" alt="QR-код для подключения"></section>
+<section id="incoming" hidden><h2>Принять файлы?</h2><p id="from"></p><div id="list"></div><nav><button class="big get" id="yes">Принять</button><button id="no">Отклонить</button></nav></section>
+<section id="transfer" hidden><h2 id="title"></h2><div id="ring"><b id="pct">0%</b></div><p id="stats"></p><button id="cancel">Отменить</button></section>
+<section id="done" hidden><h2 id="result"></h2><div id="saved"></div><button data-go="home">На главную</button></section>
+<section id="history" hidden><h2>История</h2><div id="log"></div><button id="clear">Очистить историю</button></section>
+<section id="settings" hidden><h2>Это устройство</h2><p>Имя, которое видят другие</p><input id="name" maxlength="30"><p id="info" class="mute"></p></section>
+</main><script src="/sha256.js"></script><script src="/app.js"></script>

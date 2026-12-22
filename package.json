@@ -1,0 +1,1 @@
+{"name":"luch","version":"1.0.0","scripts":{"start":"node server.js"},"dependencies":{"ws":"^8","qrcode":"^1","js-sha256":"^0.11"}}
