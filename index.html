@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090a0f"><title>WenFit-Chat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <main id="authView" class="auth-shell">
+    <section class="auth-card glass">
+      <div class="brand-mark">w<span>.</span></div>
+      <div class="eyebrow">YOUR SPACE TO CONNECT</div>
+      <h1>Общение.<br><span>Без границ.</span></h1>
+      <p class="muted auth-copy">WenFit-Chat — твои люди, твои разговоры, одно пространство.</p>
+      <div class="auth-tabs"><button class="tab active" data-mode="login">Войти</button><button class="tab" data-mode="register">Создать аккаунт</button></div>
+      <form id="authForm">
+        <label>Имя пользователя<input id="username" autocomplete="username" placeholder="например, alex_01" required></label>
+        <label id="displayNameWrap" class="hidden">Как тебя называть<input id="displayName" maxlength="48" placeholder="Твоё имя"></label>
+        <label>Пароль<input id="password" type="password" autocomplete="current-password" placeholder="Минимум 8 символов" required></label>
+        <button class="primary full" type="submit"><span id="authSubmit">Продолжить</span><b>↗</b></button>
+        <div id="authError" class="form-error"></div>
+      </form>
+      <div class="auth-foot"><span class="status-dot"></span> Личное пространство для общения</div>
+    </section>
+    <div class="auth-side"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-bubble bubble-one">✦</div><div class="hero-bubble bubble-two">✧</div><div class="hero-copy"><div class="eyebrow">WENFIT COMMUNITY</div><h2>Меньше шума.<br><em>Больше связи.</em></h2><p>Пространство, где важны разговоры.</p></div><div class="floating-note"><span class="note-avatar">W</span><div><b>WenFit-Chat</b><small>Рад видеть тебя здесь</small></div><span class="note-ping"></span></div></div>
+  </main>
+
+  <main id="appView" class="app-shell hidden">
+    <aside class="sidebar glass">
+      <div class="side-brand"><div class="brand-mark small">w<span>.</span></div><div><b>wenfit<span>-chat</span></b><small>YOUR PRIVATE SPACE</small></div><button id="mobileBack" class="icon-btn mobile-only">←</button></div>
+      <div class="side-tools"><div class="search-box"><span>⌕</span><input id="chatSearch" placeholder="Поиск чатов"></div><button id="newChatBtn" class="square-btn" title="Новый чат">＋</button></div>
+      <div class="section-label">СООБЩЕНИЯ <span id="chatCount">0</span></div>
+      <div id="chatList" class="chat-list"><div class="empty-list">Твои разговоры появятся здесь</div></div>
+      <div class="sidebar-bottom"><div class="user-mini"><div id="myAvatar" class="avatar">W</div><div class="user-meta"><b id="myName">Пользователь</b><small id="myHandle">@username</small></div><button id="logoutBtn" class="icon-btn" title="Выйти">↗</button></div></div>
+    </aside>
+    <section id="chatPanel" class="chat-panel glass">
+      <div id="welcome" class="welcome-state"><div class="welcome-icon"><span>✳</span></div><div class="eyebrow">WELCOME TO WENFIT</div><h2>Твой следующий<br><em>разговор начинается здесь.</em></h2><p>Выбери чат слева или найди человека, чтобы начать общение.</p><button id="welcomeNewChat" class="primary">Начать разговор <b>↗</b></button></div>
+      <div id="conversationView" class="conversation hidden">
+        <header class="chat-header"><div id="peerAvatar" class="avatar large">W</div><div class="peer-info"><b id="peerName">Имя</b><small id="peerStatus"><span class="status-dot"></span> WenFit-Chat</small></div><div class="header-actions"><button class="icon-btn" title="Поиск" id="messageSearchBtn">⌕</button><button class="icon-btn" title="Информация">···</button></div></header>
+        <div id="messages" class="messages"><div class="date-chip">Сегодня</div></div>
+        <div id="typingLine" class="typing-line hidden">печатает…</div>
+        <form id="messageForm" class="composer"><button type="button" class="icon-btn attach-btn" title="Вложения (скоро)">＋</button><input id="messageInput" maxlength="5000" placeholder="Написать сообщение…" autocomplete="off"><button class="send-btn" type="submit">↑</button></form>
+        <div class="composer-hint">Enter — отправить <span>WenFit-Chat · личное пространство</span></div>
+      </div>
+    </section>
+  </main>
+  <div id="modal" class="modal hidden"><div class="modal-backdrop"></div><section class="modal-card glass"><button id="modalClose" class="icon-btn modal-close">×</button><div class="eyebrow">NEW CONVERSATION</div><h2>Найти человека</h2><p class="muted">Введи username пользователя WenFit-Chat.</p><div class="search-box modal-search"><span>⌕</span><input id="userSearch" placeholder="Поиск по username"></div><div id="userResults" class="user-results"></div></section></div>
+  <div id="toast" class="toast"></div>
+  <script src="/socket.io/socket.io.js"></script><script src="/app.js"></script>
+</body></html>
